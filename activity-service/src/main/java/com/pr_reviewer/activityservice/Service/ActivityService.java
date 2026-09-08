@@ -1,0 +1,42 @@
+package com.pr_reviewer.activityservice.Service;
+
+import com.pr_reviewer.activityservice.Dto.ActivityRequest;
+import com.pr_reviewer.activityservice.Dto.ActivityResponse;
+import com.pr_reviewer.activityservice.Model.Activity;
+import com.pr_reviewer.activityservice.Repository.ActivityRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class ActivityService {
+    private final ActivityRepository activityRepository;
+
+    public ActivityResponse trackActivity(ActivityRequest activityRequest) {
+        Activity activity = Activity.builder()
+                .userId(activityRequest.getUserId())
+                .type(activityRequest.getType())
+                .duration(activityRequest.getDuration())
+                .caloriesBurned(activityRequest.getCaloriesBurned())
+                .startTime(activityRequest.getStartTime())
+                .additionalMetrics(activityRequest.getAdditionalMetrics())
+                .build();
+
+        Activity savedActivity = activityRepository.save(activity);
+        return mapToResponse(savedActivity);
+    }
+
+    private ActivityResponse mapToResponse(Activity savedActivity) {
+        ActivityResponse response = new ActivityResponse();
+        response.setId(savedActivity.getId());
+        response.setUserId(savedActivity.getUserId());
+        response.setType(savedActivity.getType());
+        response.setDuration(savedActivity.getDuration());
+        response.setCaloriesBurned(savedActivity.getCaloriesBurned());
+        response.setStartTime(savedActivity.getStartTime());
+        response.setAdditionalMetrics(savedActivity.getAdditionalMetrics());
+        response.setCreatedAt(savedActivity.getCreatedAt());
+        response.setUpdatedAt(savedActivity.getUpdatedAt());
+        return response;
+    }
+}
