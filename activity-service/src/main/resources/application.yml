@@ -1,10 +1,20 @@
 spring:
   application:
-    name=activity-service
+    name: activity-service
 
   mongodb:
     uri: mongodb://localhost:27017/aiactivityfitness
     database: aiactivityfitness
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
 
 server:
   port: 8083

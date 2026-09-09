@@ -56,4 +56,8 @@ public class UserService {
 
         return response;
     }
+
+    public Boolean existsByUserId(String userId) {
+        return userRepo.existsById(java.util.UUID.fromString(userId));
+    }
 }
