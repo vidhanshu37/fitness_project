@@ -18,12 +18,16 @@ public class UserController {
 
     @PostMapping("/register")
     public ResponseEntity<UserResponse> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
-        // Implement user registration logic here
         return ResponseEntity.ok(userService.register(registerRequest));
     }
 
     @GetMapping("/{userId}")
     public ResponseEntity<UserResponse> getUsers(@PathVariable String userId) {
         return ResponseEntity.ok(userService.getUserById(userId));
+    }
+
+    @GetMapping("/{userId}/validate")
+    public ResponseEntity<Boolean> validateUser(@PathVariable String userId) {
+        return ResponseEntity.ok(userService.existsByUserId(userId));
     }
 }
