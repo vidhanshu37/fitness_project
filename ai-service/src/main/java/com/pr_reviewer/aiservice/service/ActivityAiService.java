@@ -31,7 +31,7 @@ public class ActivityAiService {
         try {
             ObjectMapper mapper = new ObjectMapper();
             JsonNode rootNode = mapper.readTree(aiResponse);
-            JsonNode textNode = rootNode.path("candidates").get(0).path("content").get(0).path("text");
+            JsonNode textNode = rootNode.path("candidates").get(0).path("content").path("parts").get(0).path("text");
 
             String jsonContent = textNode.asText()
                     .replaceAll("```json\\n", "")
