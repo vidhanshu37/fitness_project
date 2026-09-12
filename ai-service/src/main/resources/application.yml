@@ -17,10 +17,14 @@ spring:
         spring.json.value.default.type: com.pr_reviewer.aiservice.model.Activity
         spring.json.trusted.packages: "*"
 
-
 kafka:
   topic:
     name: activity-events
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY}
+    url: ${GEMINI_API_URL}
 
 eureka:
   client:

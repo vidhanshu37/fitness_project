@@ -5,6 +5,7 @@ import lombok.Data;
 import org.bson.codecs.pojo.annotations.BsonId;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
@@ -17,13 +18,16 @@ public class Recommendation {
     @Id
     private String id;
     private String activityId;
+    private String type;
     private String userId;
     private String recommendation;
+    private List<String> improvements;
     private List<String> suggestions;
     private List<String> safety;
 
     @CreatedDate
     private LocalDateTime createdAt;
+    @LastModifiedDate
     private LocalDateTime updatedAt;
 
 
