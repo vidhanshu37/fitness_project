@@ -16,12 +16,22 @@ public class UserService {
     public UserResponse register(RegisterRequest registerRequest) {
 
         if(userRepo.existsByEmail(registerRequest.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            User savedUser = userRepo.findByEmail(registerRequest.getEmail());
+            UserResponse userResponse = new UserResponse();
+            userResponse.setId(savedUser.getId());
+            userResponse.setEmail(savedUser.getEmail());
+            userResponse.setFirstName(savedUser.getFirstName());
+            userResponse.setLastName(savedUser.getLastName());
+            userResponse.setCreatedAt(savedUser.getCreatedAt());
+            userResponse.setUpdatedAt(savedUser.getUpdatedAt());
+
+            return userResponse;
         }
 
         User user = new User();
         user.setEmail(registerRequest.getEmail());
         user.setFirstName(registerRequest.getFirstName());
+        user.setKeycloakId(registerRequest.getKeycloakId());
         user.setLastName(registerRequest.getLastName());
         user.setPassword(registerRequest.getPassword());
 
@@ -49,6 +59,7 @@ public class UserService {
         response.setId(user.getId());
         response.setPassword(user.getPassword());
         response.setEmail(user.getEmail());
+        response.setKeycloakId(user.getKeycloakId());
         response.setFirstName(user.getFirstName());
         response.setLastName(user.getLastName());
         response.setCreatedAt(user.getCreatedAt());
@@ -58,6 +69,6 @@ public class UserService {
     }
 
     public Boolean existsByUserId(String userId) {
-        return userRepo.existsById(java.util.UUID.fromString(userId));
+        return userRepo.existsByKeycloakId(userId);
     }
 }
