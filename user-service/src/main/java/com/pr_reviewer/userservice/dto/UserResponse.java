@@ -8,6 +8,7 @@ import java.util.UUID;
 @Data
 public class UserResponse {
     private UUID id;
+    private String keycloakId;
     private String email;
     private String password;
     private String firstName;
